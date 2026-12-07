@@ -5,12 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nolasco Leal Engenharia — Projetos de Instalações Prediais em BIM</title>
   <meta name="description" content="Nolasco Leal Engenharia: projetos hidrossanitários, elétricos, PPCI e dados, voz e imagem em BIM. Gerenciamento de obras e reformas. Atendimento presencial e online.">
+  <meta name="theme-color" content="#4c5462">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://romarioalmeida31.github.io/nolasco-leal-engenharia/">
+
+  <!-- Prévia do link (WhatsApp, Instagram, LinkedIn) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Nolasco Leal Engenharia">
+  <meta property="og:title" content="Nolasco Leal Engenharia">
+  <meta property="og:description" content="Projetos de instalações prediais em BIM: hidrossanitário, elétrico e PPCI. Gerenciamento de obras e reformas.">
+  <meta property="og:url" content="https://romarioalmeida31.github.io/nolasco-leal-engenharia/">
+  <meta property="og:image" content="https://romarioalmeida31.github.io/nolasco-leal-engenharia/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script>document.documentElement.classList.add("js")</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a href="#sobre" class="skip-link">Pular para o conteúdo</a>
 
   <!-- Navegação -->
   <header class="nav" id="nav">
@@ -18,8 +36,8 @@
       <span class="brand-mark">NL</span>
       <span class="brand-text">Nolasco Leal<small>Engenharia</small></span>
     </a>
-    <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
-    <nav class="nav-links">
+    <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+    <nav class="nav-links" id="menu" aria-label="Principal">
       <a href="#sobre">Sobre</a>
       <a href="#servicos">Serviços</a>
       <a href="#portfolio">Portfólio</a>
@@ -27,6 +45,7 @@
     </nav>
   </header>
 
+  <main>
   <!-- Hero -->
   <section class="hero" id="inicio">
     <div class="hero-grid" aria-hidden="true"></div>
@@ -39,7 +58,7 @@
         <a href="#portfolio" class="btn btn-ghost">Ver portfólio</a>
       </div>
     </div>
-    <a href="#sobre" class="scroll-hint" aria-label="Rolar para baixo"><span></span></a>
+    <a href="#sobre" class="scroll-hint" aria-label="Rolar para baixo" tabindex="-1"><span></span></a>
   </section>
 
   <!-- Sobre -->
@@ -63,21 +82,21 @@
       <p class="eyebrow reveal">Equipe</p>
       <div class="team-grid">
         <article class="founder reveal">
-          <div class="founder-photo"><img src="assets/jania.png" alt="Jânia Barros, engenheira civil"></div>
+          <div class="founder-photo"><img src="assets/jania.jpg" alt="Jânia Barros, engenheira civil" width="150" height="150" loading="lazy"></div>
           <h3>Jânia Barros</h3>
           <p class="founder-role">Engenheira Civil</p>
           <p class="founder-bio">Especialista em Engenharia de Sistemas de Instalações Prediais. Ao longo da carreira, trabalhou em vários projetos importantes, incluindo a reforma e ampliação da Escola Ybá do Quintal, em Salvador. Dedicada e comprometida com a qualidade e a entrega de projetos executáveis.</p>
-          <a class="founder-link" href="https://www.linkedin.com/in/janianbarros" target="_blank" rel="noopener" aria-label="LinkedIn de Jânia Barros">
+          <a class="founder-link" href="https://www.linkedin.com/in/janianbarros" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Jânia Barros">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
             LinkedIn
           </a>
         </article>
         <article class="founder reveal">
-          <div class="founder-photo"><img src="assets/johnny.png" alt="Johnny Nolasco Jr., engenheiro civil"></div>
+          <div class="founder-photo"><img src="assets/johnny.jpg" alt="Johnny Nolasco Jr., engenheiro civil" width="150" height="150" loading="lazy"></div>
           <h3>Johnny Nolasco Jr.</h3>
           <p class="founder-role">Engenheiro Civil</p>
           <p class="founder-bio">Especialista em Gerenciamento de Obras, Produtividade e Tecnologia da Construção. Ao longo da carreira, trabalhou em diversas obras públicas e privadas de construção e reforma, sempre buscando novas maneiras de melhorar a eficiência e a qualidade da gestão dos projetos.</p>
-          <a class="founder-link" href="https://www.linkedin.com/in/johnny-nolasco-jr/" target="_blank" rel="noopener" aria-label="LinkedIn de Johnny Nolasco Jr.">
+          <a class="founder-link" href="https://www.linkedin.com/in/johnny-nolasco-jr/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Johnny Nolasco Jr.">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
             LinkedIn
           </a>
@@ -125,7 +144,7 @@
         <p class="eyebrow">Portfólio</p>
         <h2>Projetos selecionados</h2>
       </div>
-      <div class="filters" role="tablist" aria-label="Filtrar projetos"></div>
+      <div class="filters" role="group" aria-label="Filtrar projetos por categoria"></div>
       <div class="portfolio-grid" id="portfolio-grid"></div>
     </div>
   </section>
@@ -138,12 +157,12 @@
         <h2>Vamos conversar sobre o seu projeto?</h2>
         <p>Atendimento presencial e online. Envie uma mensagem e retornaremos o mais breve possível.</p>
         <ul class="contact-links">
-          <li><span>WhatsApp</span><a href="https://wa.me/5571987936355" target="_blank" rel="noopener">(71) 98793-6355</a></li>
-          <li><span>Instagram</span><a href="https://www.instagram.com/nolascolealeng" target="_blank" rel="noopener">@nolascolealeng</a></li>
+          <li><span>WhatsApp</span><a href="https://wa.me/5571987936355" target="_blank" rel="noopener noreferrer">(71) 98793-6355</a></li>
+          <li><span>Instagram</span><a href="https://www.instagram.com/nolascolealeng" target="_blank" rel="noopener noreferrer">@nolascolealeng</a></li>
         </ul>
       </div>
       <form class="contact-form reveal" id="contact-form">
-        <label>Nome<input type="text" name="nome" required autocomplete="name"></label>
+        <label>Nome<input type="text" name="nome" required autocomplete="name" maxlength="80"></label>
         <label>Serviço de interesse
           <select name="servico">
             <option>Projeto Hidrossanitário</option>
@@ -154,22 +173,28 @@
             <option>Outro</option>
           </select>
         </label>
-        <label>Mensagem<textarea name="mensagem" rows="4" required placeholder="Conte um pouco sobre o seu projeto"></textarea></label>
+        <label>Mensagem<textarea name="mensagem" rows="4" required maxlength="1500" placeholder="Conte um pouco sobre o seu projeto"></textarea></label>
         <button type="submit" class="btn btn-primary">Enviar pelo WhatsApp</button>
+        <p class="form-note">Você será direcionado ao WhatsApp com a mensagem pronta para enviar.</p>
       </form>
     </div>
   </section>
+
+  </main>
 
   <footer class="footer">
     <div class="container footer-inner">
       <span class="brand-mark small">NL</span>
       <p>© <span id="year"></span> Nolasco Leal Engenharia</p>
-      <a href="https://www.instagram.com/nolascolealeng" target="_blank" rel="noopener">Instagram</a>
+      <nav class="footer-links" aria-label="Redes sociais">
+        <a href="https://wa.me/5571987936355" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="https://www.instagram.com/nolascolealeng" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </nav>
     </div>
   </footer>
 
   <!-- Lightbox -->
-  <div class="lightbox" id="lightbox" hidden>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Detalhes do projeto" hidden>
     <button class="lightbox-close" aria-label="Fechar">×</button>
     <button class="lightbox-nav lightbox-prev" aria-label="Prancha anterior">‹</button>
     <button class="lightbox-nav lightbox-next" aria-label="Próxima prancha">›</button>

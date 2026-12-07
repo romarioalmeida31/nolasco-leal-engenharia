@@ -59,6 +59,9 @@ const PROJETOS = [
 
 const WHATSAPP = "5571987936355";
 
+/* Miniatura leve para o card (assets/portfolio/thumbs/) */
+const thumb = (src) => src.replace("portfolio/", "portfolio/thumbs/");
+
 /* Render do portfólio */
 const grid = document.getElementById("portfolio-grid");
 const filtros = document.querySelector(".filters");
@@ -66,24 +69,27 @@ const filtros = document.querySelector(".filters");
 grid.innerHTML = PROJETOS.map((p, i) => `
   <button class="project reveal" data-cats="${p.categorias.join("|")}" data-i="${i}" aria-label="Ver projeto ${p.titulo}">
     <div class="project-media">
-      <img src="${p.imagens[0]}" alt="${p.titulo}" loading="lazy">
+      <img src="${thumb(p.imagens[0])}" alt="" width="900" height="675" loading="lazy" decoding="async">
       ${p.imagens.length > 1 ? `<span class="project-count">${p.imagens.length} pranchas</span>` : ""}
     </div>
     <div class="project-info">
       <small>${p.categorias.join(" · ")}</small>
-      <h3>${p.titulo}</h3>
+      <span class="project-title">${p.titulo}</span>
       ${p.local ? `<p>${p.local}</p>` : ""}
     </div>
   </button>`).join("");
 
 const categorias = ["Todos", ...new Set(PROJETOS.flatMap((p) => p.categorias))];
 filtros.innerHTML = categorias.map((c, i) =>
-  `<button role="tab" class="${i === 0 ? "active" : ""}" data-cat="${c}">${c}</button>`).join("");
+  `<button type="button" class="${i === 0 ? "active" : ""}" aria-pressed="${i === 0}" data-cat="${c}">${c}</button>`).join("");
 
 filtros.addEventListener("click", (e) => {
   const btn = e.target.closest("button");
   if (!btn) return;
-  filtros.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b === btn));
+  filtros.querySelectorAll("button").forEach((b) => {
+    b.classList.toggle("active", b === btn);
+    b.setAttribute("aria-pressed", b === btn);
+  });
   grid.querySelectorAll(".project").forEach((el) =>
     el.classList.toggle("hide", btn.dataset.cat !== "Todos" && !el.dataset.cats.split("|").includes(btn.dataset.cat)));
 });
@@ -94,7 +100,7 @@ const lbMedia = lightbox.querySelector(".lightbox-media");
 const lbCaption = lightbox.querySelector("figcaption");
 const lbPrev = lightbox.querySelector(".lightbox-prev");
 const lbNext = lightbox.querySelector(".lightbox-next");
-let atual = null, idx = 0;
+let atual = null, idx = 0, origem = null;
 
 const mostrar = () => {
   const p = PROJETOS[atual], n = p.imagens.length;
@@ -106,19 +112,30 @@ const mostrar = () => {
 grid.addEventListener("click", (e) => {
   const card = e.target.closest(".project");
   if (!card) return;
-  atual = +card.dataset.i; idx = 0;
+  atual = +card.dataset.i; idx = 0; origem = card;
   mostrar();
   lightbox.hidden = false;
   document.body.style.overflow = "hidden";
+  lightbox.querySelector(".lightbox-close").focus();
 });
 const passo = (d) => { const n = PROJETOS[atual].imagens.length; idx = (idx + d + n) % n; mostrar(); };
 lbPrev.addEventListener("click", () => passo(-1));
 lbNext.addEventListener("click", () => passo(1));
-const fechar = () => { lightbox.hidden = true; document.body.style.overflow = ""; };
+const fechar = () => {
+  lightbox.hidden = true;
+  document.body.style.overflow = "";
+  if (origem) origem.focus();
+};
 lightbox.addEventListener("click", (e) => { if (e.target === lightbox || e.target.closest(".lightbox-close")) fechar(); });
 document.addEventListener("keydown", (e) => {
   if (lightbox.hidden) return;
   if (e.key === "Escape") fechar();
+  if (e.key === "Tab") { // mantém o foco dentro da janela
+    const focaveis = [...lightbox.querySelectorAll("button:not([hidden])")];
+    const i = focaveis.indexOf(document.activeElement);
+    e.preventDefault();
+    focaveis[(i + (e.shiftKey ? -1 : 1) + focaveis.length) % focaveis.length].focus();
+  }
   if (e.key === "ArrowLeft" && !lbPrev.hidden) passo(-1);
   if (e.key === "ArrowRight" && !lbNext.hidden) passo(1);
 });
@@ -130,18 +147,22 @@ window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
 const toggle = document.querySelector(".nav-toggle");
-toggle.addEventListener("click", () => {
-  const open = nav.classList.toggle("open");
-  toggle.setAttribute("aria-expanded", open);
-});
-document.querySelectorAll(".nav-links a").forEach((a) =>
-  a.addEventListener("click", () => { nav.classList.remove("open"); toggle.setAttribute("aria-expanded", false); }));
+const menu = (abrir) => {
+  nav.classList.toggle("open", abrir);
+  toggle.setAttribute("aria-expanded", abrir);
+  toggle.setAttribute("aria-label", abrir ? "Fechar menu" : "Abrir menu");
+  document.body.style.overflow = abrir ? "hidden" : "";
+};
+toggle.addEventListener("click", () => menu(!nav.classList.contains("open")));
+document.querySelectorAll(".nav-links a").forEach((a) => a.addEventListener("click", () => menu(false)));
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("open")) { menu(false); toggle.focus(); } });
+window.matchMedia("(min-width: 721px)").addEventListener("change", (m) => { if (m.matches) menu(false); });
 
 /* Formulário → WhatsApp */
 document.getElementById("contact-form").addEventListener("submit", (e) => {
   e.preventDefault();
   const d = new FormData(e.target);
-  const texto = `Olá! Meu nome é ${d.get("nome")}.\nTenho interesse em: ${d.get("servico")}.\n\n${d.get("mensagem")}`;
+  const texto = `Olá! Meu nome é ${d.get("nome").trim()}.\nTenho interesse em: ${d.get("servico")}.\n\n${d.get("mensagem").trim()}`;
   window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
 });
 
